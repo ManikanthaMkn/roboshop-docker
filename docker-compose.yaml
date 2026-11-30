@@ -55,11 +55,19 @@ services:
     image: redis:7.0
     container_name: redis
 
+  # Builds and runs the MySQL database service using a custom Docker image.
   mysql:
     build: ./mysql
     image: arohvya/mysql:1.0.2
     container_name: mysql
 
+  rabbitmq:
+    image: rabbitmq:3
+    environment:
+      - RABBITMQ_DEFAULT_USER= roboshop
+      - RABBITMQ_DEFAULT_PASS= roboshop123
+    container_name: rabbitmq
+    
 # Creates a custom bridge network named roboshop for communication between all services.
 networks:
   default:
