@@ -1,10 +1,13 @@
 services:
+  # Builds and runs the Catalogue service, which depends on MongoDB.
   catalogue:
     build: ./catalogue
     image: arohvya/catalogue:1.0.0
     container_name: catalogue
     depends_on:
       - mongodb
+
+# Builds and runs the User service, which depends on Redis.
   user:
     build: ./user
     image: arohvya/user:1.0.0
@@ -12,6 +15,14 @@ services:
     depends_on:
       - redis
   
+  cart:
+    build: ./cart
+    image: arohvya/cart:1.0.0
+    container_name: cart
+    depends_on:
+      - redis
+      
+  # Builds and runs the Frontend service, exposes it on port 80, and depends on Catalogue and User services.
   frontend:
     build: ./frontend
     image: arohvya/frontend:1.0.0
@@ -21,16 +32,20 @@ services:
     depends_on:
       - catalogue
       - user
+      - cart
 
+  # Builds and runs the MongoDB database service.
   mongodb:
     build: ./mongodb
     image: arohvya/mongodb:1.0.0
     container_name: mongodb
   
+  # Runs the Redis service using the official Redis 7.0 image.
   redis:
     image: redis:7.0
     container_name: redis
 
+# Creates a custom bridge network named roboshop for communication between all services.
 networks:
   default:
     driver: bridge
