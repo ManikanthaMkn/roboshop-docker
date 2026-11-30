@@ -15,6 +15,7 @@ services:
     depends_on:
       - redis
   
+  # Builds and runs the Cart service, which depends on Redis.
   cart:
     build: ./cart
     image: arohvya/cart:1.0.0
