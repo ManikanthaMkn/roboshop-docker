@@ -47,10 +47,10 @@ services:
     container_name: redis
 
   mysql:
-  build: ./mysql
-  image: arohvya/mysql:1.0.0
-  container_name: mysql
-  
+    build: ./mysql
+    image: arohvya/mysql:1.0.0
+    container_name: mysql
+
 # Creates a custom bridge network named roboshop for communication between all services.
 networks:
   default:
