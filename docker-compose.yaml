@@ -14,6 +14,7 @@ services:
     container_name: user
     depends_on:
       - redis
+      - mongodb
   
   # Builds and runs the Cart service, which depends on Redis.
   cart:
@@ -22,6 +23,7 @@ services:
     container_name: cart
     depends_on:
       - redis
+      - catalogue
 
   # Builds and runs the Shipping service, which depends on MySQL.
   shipping:
@@ -30,6 +32,24 @@ services:
    container_name: shipping
    depends_on:
    - mysql
+   - cart
+
+  payment:
+   build: ./payment
+   image: arohvya/payment:1.0.1
+   container_name: payment
+   environment:
+    CART_HOST: "cart"
+    CART_PORT: "8080"
+    USER_HOST: "user"
+    USER_PORT: "8080"
+    AMQP_HOST: "rabbitmq"
+    AMQP_USER: "roboshop"
+    AMQP_PASS: "roboshop123"
+   depends_on:
+   - rabbitmq
+   - cart
+   - user
 
   # Builds and runs the Frontend service, exposes it on port 80, and depends on Catalogue and User services.
   frontend:
@@ -43,6 +63,7 @@ services:
       - user
       - cart
       - shipping
+      - payment
 
   # Builds and runs the MongoDB database service.
   mongodb:
@@ -67,7 +88,7 @@ services:
       - RABBITMQ_DEFAULT_USER= roboshop
       - RABBITMQ_DEFAULT_PASS= roboshop123
     container_name: rabbitmq
-    
+
 # Creates a custom bridge network named roboshop for communication between all services.
 networks:
   default:
