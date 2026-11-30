@@ -9,17 +9,19 @@ services:
       - mongodb
   user:
     build:
-      context: ./catalogue
+      context: ./user
       dockerfile: Dockerfile
     image: arohvya/user:1.0.0
     container_name: user
     depends_on:
       - redis
+  
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     image: arohvya/frontend:1.0.0
+    container_name: frontend
     depends_on:
       - catalogue
       - user
@@ -30,9 +32,11 @@ services:
       dockerfile: Dockerfile
     image: arohvya/mongodb:1.0.0
     container_name: mongodb
+  
   redis:
-    image: arohvya/redis:7.0
+    image: redis:7.0
     container_name: redis
+
 networks:
   default:
     driver: bridge
