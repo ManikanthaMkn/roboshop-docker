@@ -5,7 +5,7 @@ services:
     image: arohvya/catalogue:1.0.0
     container_name: catalogue
     depends_on:
-      - mongodb
+    - mongodb
 
 # Builds and runs the User service, which depends on Redis.
   user:
@@ -13,8 +13,8 @@ services:
     image: arohvya/user:1.0.0
     container_name: user
     depends_on:
-      - redis
-      - mongodb
+    - redis
+    - mongodb
   
   # Builds and runs the Cart service, which depends on Redis.
   cart:
@@ -22,17 +22,17 @@ services:
     image: arohvya/cart:1.0.0
     container_name: cart
     depends_on:
-      - redis
-      - catalogue
+    - redis
+    - catalogue
 
   # Builds and runs the Shipping service, which depends on MySQL.
   shipping:
-   build: ./shipping
-   image: arohvya/shipping:1.0.1
-   container_name: shipping
-   depends_on:
-   - mysql
-   - cart
+    build: ./shipping
+    image: arohvya/shipping:1.0.1
+    container_name: shipping
+    depends_on:
+    - mysql
+    - cart
 
   payment:
    build: ./payment
@@ -59,11 +59,11 @@ services:
     ports:
     - "80:80"
     depends_on:
-      - catalogue
-      - user
-      - cart
-      - shipping
-      - payment
+    - catalogue
+    - user
+    - cart
+    - shipping
+    - payment
 
   # Builds and runs the MongoDB database service.
   mongodb:
