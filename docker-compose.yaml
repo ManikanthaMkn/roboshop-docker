@@ -1,7 +1,7 @@
 services:
   catalogue:
     build:
-      context: .
+      context: ./catalogue
       dockerfile: catalogue.Dockerfile
     image: arohvya/catalogue:1.0.0
     container_name: catalogue
@@ -10,7 +10,7 @@ services:
 
   mongodb:
     build:
-      context: .
+      context: ./mongodb
       dockerfile: mongodb.Dockerfile
     image: arohvya/mongodb:1.0.0
     container_name: mongodb
