@@ -22,7 +22,15 @@ services:
     container_name: cart
     depends_on:
       - redis
-      
+
+  # Builds and runs the Shipping service, which depends on MySQL.
+  shipping:
+   build: ./shipping
+   image: arohvya/shipping:1.0.0
+   container_name: shipping
+   depends_on:
+   - mysql
+
   # Builds and runs the Frontend service, exposes it on port 80, and depends on Catalogue and User services.
   frontend:
     build: ./frontend
@@ -34,6 +42,7 @@ services:
       - catalogue
       - user
       - cart
+      - shipping
 
   # Builds and runs the MongoDB database service.
   mongodb:
