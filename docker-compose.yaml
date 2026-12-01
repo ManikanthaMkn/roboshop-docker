@@ -70,17 +70,24 @@ services:
     build: ./mongodb
     image: arohvya/mongodb:1.0.0
     container_name: mongodb
+    volumes:
+    - mongodb:/data/db
   
   # Runs the Redis service using the official Redis 7.0 image.
   redis:
     image: redis:7.0
     container_name: redis
+    volumes:
+    - redis:/data
 
   # Builds and runs the MySQL database service using a custom Docker image.
   mysql:
     build: ./mysql
     image: arohvya/mysql:1.0.2
     container_name: mysql
+    volumes:
+    - mysql:/var/lib/mysql
+
 
   rabbitmq:
     image: rabbitmq:3
@@ -88,6 +95,8 @@ services:
       - RABBITMQ_DEFAULT_USER=roboshop
       - RABBITMQ_DEFAULT_PASS=roboshop123
     container_name: rabbitmq
+    volumes:
+    - rabbitmq:/var/lib/rabbitmq
 
 # Creates a custom bridge network named roboshop for communication between all services.
 networks:
@@ -95,3 +104,9 @@ networks:
     driver: bridge
     name: roboshop
     external: false
+
+volumes:
+  mongodb:
+  redis:
+  mysq:
+  rabbitmq:
