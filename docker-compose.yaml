@@ -108,5 +108,5 @@ networks:
 volumes:
   mongodb:
   redis:
-  mysq:
+  mysql:
   rabbitmq:
