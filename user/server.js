@@ -1,7 +1,7 @@
 const instana = require('@instana/collector');
 // init tracing
 // MUST be done before loading anything else!
-//Some changes are made
+//Some changes are made, again some changes ar emade
 instana({
     tracing: {
         enabled: true
